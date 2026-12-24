@@ -9,10 +9,10 @@ The project demonstrates practical implementation of modern full-stack developme
 ## Screenshots
 
 ### 1. Home Page
-![Uploading image.png…]()
 
 
-![ShopSphere Home Page](docs/screenshots/home.png)
+
+![ShopSphere Home Page](C:\Users\DELL\OneDrive\Pictures\Screenshots 1\Screenshot 2026-12-24 195717.png)
 
 ### 2. Login Page
 
