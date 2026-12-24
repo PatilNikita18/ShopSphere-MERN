@@ -1,47 +1,228 @@
-# ShopSphere – MERN multi-vendor marketplace (frontend + backend)
+# ShopSphere – Full-Stack E-Commerce Platform
 
-```
+**ShopSphere** is a full-stack e-commerce web application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). It aims to provide a seamless online shopping experience with product discovery, secure authentication, cart and wishlist management, checkout, and order processing.
+
+The project demonstrates practical implementation of modern full-stack development concepts, RESTful APIs, database integration, and role-based access control.
+
+---
+
+## Screenshots
+
+### 1. Home Page
+![Uploading image.png…]()
+
+
+![ShopSphere Home Page](docs/screenshots/home.png)
+
+### 2. Login Page
+
+![ShopSphere Login Page](docs/screenshots/login.png)
+
+### 3. Products Page
+
+![ShopSphere Products Page](docs/screenshots/products.png)
+
+### 4. Checkout Page
+
+![ShopSphere Checkout Page](docs/screenshots/checkout.png)
+
+---
+
+## Key Features
+
+### User Authentication and Authorization
+- User registration and login.
+- JWT-based authentication.
+- Role-based access control.
+- Support for customer, seller, administrator, and delivery roles.
+
+### Product Management
+- Browse products across multiple categories.
+- Product search and filtering.
+- Featured products, bestsellers, and new arrivals.
+- Product details and availability.
+
+### Shopping Experience
+- Add products to cart.
+- Update product quantities and remove items.
+- Wishlist management.
+- Address management.
+- Checkout and order placement.
+
+### Order and Payment Management
+- Order creation and management.
+- Cash on Delivery support.
+- Razorpay payment gateway integration setup.
+- Payment status handling.
+
+### Seller and Admin Features
+- Seller management.
+- Product management.
+- Administrative controls.
+- Role-based dashboard access.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Vite |
+| Styling | CSS3, HTML5 |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT |
+| Payment Integration | Razorpay |
+| API | RESTful APIs |
+| Development Tools | VS Code, Postman |
+| Version Control | Git, GitHub |
+
+---
+
+## Project Structure
+
+```text
 ShopSphere-MERN/
-├── backend/    Express + MongoDB (Atlas) + Razorpay      → http://localhost:5000
-└── frontend/   React + Vite (talks to the backend API)   → http://localhost:5173
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── routes/
+│   │   └── ...
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── modules/
+│   │   ├── utils/
+│   │   └── ...
+│   ├── .env.example
+│   └── package.json
+│
+├── docs/
+│   └── screenshots/
+│       ├── home.png
+│       ├── login.png
+│       ├── products.png
+│       └── checkout.png
+│
+├── .gitignore
+└── README.md
 ```
 
-## 1. Unzip
-Unzip into a **fresh** folder such as `D:\ShopSphere-MERN` (don't unzip over your old frontend – old `postcss.config.js` / Tailwind files cause errors).
+---
 
-## 2. MongoDB Atlas (database name: `shopsphere`)
-1. https://cloud.mongodb.com → create a free **M0** cluster.
-2. **Database Access** → *Add New Database User* → username + password (use letters/numbers only, it keeps the URL simple).
-3. **Network Access** → *Add IP Address* → *Add Current IP* (or `0.0.0.0/0` for testing only).
-4. **Database → Connect → Drivers** → copy the string, it looks like
-   `mongodb+srv://USER:PASSWORD@cluster0.abcde.mongodb.net/?retryWrites=true&w=majority`
-5. Insert the database name **`shopsphere`** before the `?` and replace `USER` / `PASSWORD`:
-   `mongodb+srv://USER:PASSWORD@cluster0.abcde.mongodb.net/shopsphere?retryWrites=true&w=majority`
-   (if the password has symbols like `@ : / #`, URL-encode them, e.g. `@` → `%40`)
-6. You do **not** create collections by hand. Mongoose creates them automatically the first time data is saved (`npm run seed` does that). They will appear in Atlas → Browse Collections:
+## Getting Started
 
-`users, sessions, tokens, sellerprofiles, categories, brands, products, carts, wishlists, addresses, counters, orders, sellerorders, payments, paymentevents, inventorylogs, coupons, couponusages, reviews, shipments, returnrequests, refunds, notifications, supporttickets, banners, cmspages, auditlogs, settings, sellerpayouts`
+Follow these instructions to run ShopSphere locally.
 
-## 3. Backend setup (PowerShell)
-```powershell
-cd D:\ShopSphere-MERN\backend
-copy .env.example .env
-notepad .env          # paste MONGODB_URI, set JWT_ACCESS_SECRET (see below)
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB instance
+- Git
+- Code editor (VS Code recommended)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PatilNikita18/ShopSphere-MERN.git
+cd ShopSphere-MERN
+```
+
+### 2. Configure the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
 npm install
-npm run seed          # creates collections + demo data (categories, 16 products, demo users)
-npm run dev           # API on http://localhost:5000/api/v1/health
 ```
-Generate a strong JWT secret and paste it as `JWT_ACCESS_SECRET`:
-```powershell
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+Create a `.env` file in the backend folder using `.env.example` as a reference.
+
+Configure the required environment variables:
+
+```env
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:5173
+
+MONGODB_URI=your_mongodb_connection_string
+JWT_ACCESS_SECRET=your_jwt_secret
+
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
 ```
-## 4. Frontend setup
-```powershell
-cd D:\ShopSphere-MERN\frontend
+
+Add any other variables required by the backend `.env.example`.
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+
+Backend runs at:
+
+`http://localhost:5000`
+
+### 3. Configure the Frontend
+
+Open a separate terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
 npm install
-npm run dev           # http://localhost:5173  (Vite proxies /api to the backend)
 ```
-## 5. Demo logins (created by `npm run seed` – change before going live)
+
+Create a `.env` file using the frontend `.env.example` file.
+
+For local development with the configured Vite proxy, the API URL can remain empty:
+
+```env
+VITE_API_URL=
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend runs at:
+
+`http://localhost:5173`
+
+### 4. Seed Demo Data
+
+If the project includes the seed script, run it from the backend directory:
+
+```bash
+npm run seed
+```
+
+This creates sample data and demo accounts in your configured database.
+
+---
+
+## Demo Accounts
+
+The following accounts are available when using the project's seeded development database.
+
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@shopsphere.test | Admin@12345 |
@@ -49,52 +230,66 @@ npm run dev           # http://localhost:5173  (Vite proxies /api to the backend
 | Customer | customer@shopsphere.test | Customer@12345 |
 | Delivery | delivery@shopsphere.test | Delivery@12345 |
 
-Re-seed from scratch (wipes data): `npm run seed -- --force`.
+**Note:** These credentials are intended only for local development and testing. Do not use them in a production environment.
 
-## 6. Razorpay setup – step by step
-**Where each value goes** (all in `backend/.env`; the secret never goes in the frontend):
+---
 
-| .env variable | Where to get it |
+## Environment Configuration
+
+ShopSphere uses separate environment configuration files for the frontend and backend.
+
+| File | Purpose |
 |---|---|
-| `RAZORPAY_KEY_ID` | Dashboard → Account & Settings → API Keys |
-| `RAZORPAY_KEY_SECRET` | same page (shown only once when generated) |
-| `RAZORPAY_WEBHOOK_SECRET` | You invent it (long random string) and type the same value in the webhook form |
+| `backend/.env` | Database, authentication, server, and payment configuration |
+| `frontend/.env` | Frontend API configuration |
+| `backend/.env.example` | Backend configuration template |
+| `frontend/.env.example` | Frontend configuration template |
 
-1. Sign up at https://dashboard.razorpay.com and keep the dashboard in **Test Mode** (toggle at the top).
-2. **Account & Settings → API Keys → Generate Test Key.** Copy *Key Id* (`rzp_test_…`) and *Key Secret* into `backend/.env`.
-3. Restart the backend. The console must print `💳 Razorpay: configured`.
-4. Test it: log in as the customer → add a product → Checkout → **Pay online**. Use Razorpay's test card / UPI details from their Test Mode docs (e.g. UPI `success@razorpay` succeeds, `failure@razorpay` fails). No real money moves in test mode.
-5. **What happens in the code** (`backend/src/modules/payments.js`):
-   - `POST /payments/create-order` – the server reads the amount from your database and creates the Razorpay order.
-   - Razorpay Checkout opens in the browser (`frontend/src/services/payment.js`).
-   - `POST /payments/verify` – the server checks the HMAC signature **and** re-fetches the payment from Razorpay (status + amount) before marking the order paid.
-6. **Webhook (safety net if the customer closes the tab after paying).** Razorpay must reach a public HTTPS URL, so for local development use ngrok:
-   ```powershell
-   ngrok http 5000        # copy the https://xxxx.ngrok-free.app address
-   ```
-   Dashboard → **Account & Settings → Webhooks → Add New Webhook**
-   - URL: `https://xxxx.ngrok-free.app/api/v1/payments/webhook`
-   - Secret: exactly the value of `RAZORPAY_WEBHOOK_SECRET`
-   - Events: `payment.captured`, `payment.failed`, `order.paid`, `refund.processed`, `refund.failed`
-   The webhook handler verifies the signature on the **raw body**, ignores duplicate events (stored in `paymentevents`) and is safe to run together with `/verify`.
-7. **Refunds**: Admin → Refunds → *Process refund* (or automatic when a paid order is cancelled) calls Razorpay's refund API; `refund.processed` confirms it.
-8. **Going live**: complete Razorpay KYC, generate **Live** keys, put them in your server's environment variables (never in git), and create a second webhook that points to your production URL.
+**Security:** Actual `.env` files containing credentials and secrets must never be committed to GitHub.
 
-If Razorpay keys are missing, **Cash on Delivery** still works and online payment shows a clear message.
+---
 
-## 7. Try the full marketplace flow
-1. **Customer** registers / logs in, adds items, applies `SAVE10`, checks out (COD or Razorpay).
-2. **Seller** → Orders → *Start processing* → *Mark packed* (creates a shipment).
-3. **Admin** → Deliveries → *Auto-assign partner*.
-4. **Delivery** → Picked up → Out for delivery → Delivered (COD is marked paid on delivery).
-5. **Customer** → reviews the product, or requests a return → Seller approves/receives → Admin processes the refund.
-6. **Seller** → Earnings shows commission deducted; **Admin** → Seller payouts creates & marks payouts.
-7. New seller: Become a seller → **Admin → Sellers → Approve** → seller adds products → **Admin → Products → Approve**.
+## Learning Outcomes
 
-## 8. Deploying (later)
-Backend (Render/Railway): set the same variables as `.env`, plus `NODE_ENV=production`, `CLIENT_URL=https://your-frontend`, `COOKIE_SAMESITE=none`.
-Frontend (Vercel/Netlify): set `VITE_API_URL=https://your-backend/api/v1`. Add your frontend URL to Atlas network access rules as needed.
+While developing ShopSphere, I gained practical experience in:
 
-## 9. What is and isn't included
-Included: auth (JWT access + rotating refresh sessions in httpOnly cookies, lockout, email verify, password reset), RBAC, seller onboarding & approval, catalog with server-side search/filter/sort/pagination, cart/wishlist/addresses, server-side pricing + coupons, atomic stock reservation, parent orders + seller sub-orders + commission, Razorpay + COD, webhooks, shipments & delivery partners, cancellations, returns, refunds, reviews, notifications, support tickets, CMS/banners, admin reports, audit logs, settings.
-Not included yet (planned next): Cloudinary image upload (products currently use emoji or pasted https image URLs), Redis caching, background job queue (a simple timer releases unpaid orders), Swagger docs, automated tests, guest-cart merge (cart requires login), live email (links print in the backend console until you add SMTP settings).
+- Building responsive user interfaces using React.
+- Developing backend services using Node.js and Express.js.
+- Designing and integrating RESTful APIs.
+- Managing application data using MongoDB and Mongoose.
+- Implementing authentication and role-based authorization.
+- Managing shopping cart, wishlist, and order workflows.
+- Integrating third-party payment gateway functionality.
+- Using Git and GitHub for source code management.
+
+---
+
+## Future Enhancements
+
+- Advanced product recommendation system.
+- Product reviews and ratings.
+- Improved analytics and reporting dashboards.
+- Enhanced search and filtering.
+- Production deployment and performance optimization.
+- Additional security and scalability improvements.
+
+---
+
+## Author
+
+**Nikita Patil**  
+B.Tech – Information Technology
+
+GitHub: [@PatilNikita18](https://github.com/PatilNikita18)
+
+Project Repository: [ShopSphere-MERN](https://github.com/PatilNikita18/ShopSphere-MERN)
+
+---
+
+## Conclusion
+
+ShopSphere represents my practical journey in developing a full-stack e-commerce application using modern web technologies. Building this project has strengthened my understanding of frontend and backend development, database integration, API design, authentication, and real-world e-commerce workflows.
+
+This project reflects my commitment to continuous learning, problem-solving, and applying software development concepts to build practical applications. I look forward to enhancing ShopSphere with more advanced features and scalable solutions.
+
+**Thank you for taking the time to explore ShopSphere.**
